@@ -129,7 +129,7 @@ export function InvitationView({ invitation }: InvitationViewProps) {
 
               {/* RSVP Section */}
               {invitation.rsvpRequired && (
-                <div className="border-t border-border pt-6 gap-2 flex flex-row justify-center items-center">
+                <div className="border-t border-border pt-6 gap-2 flex flex-col justify-center items-center">
                   <Badge variant="secondary" className="text-base px-4 py-2">
                     RSVP Required
                   </Badge>
@@ -137,9 +137,6 @@ export function InvitationView({ invitation }: InvitationViewProps) {
                     <div className="flex flex-col items-center gap-4 text-center p-4 bg-green-50 border border-green-200 rounded-lg">
                       <CheckCircle className="w-10 h-10 text-green-600" />
                       <p className="font-semibold text-green-800">Your RSVP has been recorded. Thank you!</p>
-                      <Button variant="outline" onClick={() => setShowRSVP(true)} className="bg-transparent text-green-800 border-green-300 hover:bg-green-100">
-                        Update your RSVP
-                      </Button>
                     </div>
                   ) : !showRSVP ? (
                     <Button onClick={() => setShowRSVP(true)} size="lg" className="w-full max-w-xs">

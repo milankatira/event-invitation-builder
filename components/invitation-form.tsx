@@ -228,8 +228,17 @@ export function InvitationForm({ form, onSubmit }: InvitationFormProps) {
           </div>
         </Card>
 
-        <Button type="submit" className="w-full" size="lg">
-          Generate Invitation
+        <Button
+          type="submit"
+          className="w-full"
+          size="lg"
+          disabled={form.formState.isSubmitting}
+        >
+          {form.formState.isSubmitting ? (
+            <>Loading...</>
+          ) : (
+            "Generate Invitation"
+          )}
         </Button>
       </form>
     </Form>
