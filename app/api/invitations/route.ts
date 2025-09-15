@@ -11,8 +11,12 @@ export async function POST(request: NextRequest) {
     const data = invitationSchema.parse(json);
 
     const invitation = await prisma.invitation.create({
-      data,
-    } as any);
+      data: {
+        ...data,
+        description: data.description || '',  // Ensure description is never undefined
+        message: data.message || ''  // Ensure message is never undefined
+      },
+    });
 
     return NextResponse.json({
       success: true,

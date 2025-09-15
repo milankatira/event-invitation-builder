@@ -2,6 +2,7 @@ import { PrismaClient } from "@prisma/client";
 import { InvitationView } from "@/components/invitation-view";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import Link from "next/link";
 
 const prisma = new PrismaClient();
 
@@ -21,10 +22,10 @@ export default async function InvitationPage({ params }: { params: { id: string 
         <Card className="p-8 text-center max-w-md">
           <h1 className="text-2xl font-bold text-foreground mb-4">Invitation Not Found</h1>
           <p className="text-muted-foreground mb-6">
-            The invitation you're looking for doesn't exist or may have been removed.
+                        The invitation you&apos;re looking for doesn&apos;t exist or may have been removed.
           </p>
           <Button asChild>
-            <a href="/">Create New Invitation</a>
+                        <Link href="/">Create New Invitation</Link>
           </Button>
         </Card>
       </div>

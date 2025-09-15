@@ -108,7 +108,7 @@ export function ShareDialog({ open, onOpenChange, shareUrl, eventName }: ShareDi
                 <QrCode className="w-4 h-4 mr-2" />
                 QR Code
               </Button>
-              {navigator.share && (
+                            {"share" in navigator && (
                 <Button onClick={handleNativeShare} variant="outline" size="sm">
                   <Share2 className="w-4 h-4 mr-2" />
                   Share

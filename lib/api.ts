@@ -1,5 +1,4 @@
 import type { InvitationData } from "@/app/page"
-import type { RSVPData } from "@/components/rsvp-form"
 
 const API_BASE = "/api"
 
@@ -63,8 +62,29 @@ export class InvitationAPI {
   }
 }
 
+export type RSVPData = {
+  id: string;
+  invitationId: string;
+  name: string;
+  email: string;
+  response: "attending" | "not-attending" | "maybe";
+  guestCount?: number;
+  message?: string;
+  dietaryRestrictions?: string;
+  submittedAt: Date;
+};
+
+export type SubmitRSVPData = {
+  name: string;
+  email: string;
+  response: "attending" | "not-attending" | "maybe";
+  guestCount?: number;
+  message?: string;
+  dietaryRestrictions?: string;
+};
+
 export class RSVPAPI {
-  static async submit(invitationId: string, data: RSVPData): Promise<void> {
+  static async submit(invitationId: string, data: SubmitRSVPData): Promise<void> {
     const response = await fetch(`${API_BASE}/rsvp`, {
       method: "POST",
       headers: {
@@ -79,7 +99,7 @@ export class RSVPAPI {
     }
   }
 
-  static async getRSVPs(invitationId: string): Promise<{ rsvps: RSVPData[]; summary: any }> {
+  static async getRSVPs(invitationId: string): Promise<{ rsvps: RSVPData[]; summary: { attending: number; notAttending: number; maybe: number } }> {
     const response = await fetch(`${API_BASE}/rsvp?invitationId=${invitationId}`)
 
     if (!response.ok) {

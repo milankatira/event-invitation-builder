@@ -59,7 +59,7 @@ export function InvitationView({ invitation }: InvitationViewProps) {
           text: `You're invited to ${invitation?.eventName}!`,
           url: url,
         })
-      } catch (error) {
+      } catch (_error) {
         // Fallback to clipboard
         navigator.clipboard.writeText(url)
         alert("Link copied to clipboard!")

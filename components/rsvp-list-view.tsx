@@ -55,7 +55,7 @@ export function RSVPListView({ invitation, rsvps, summary }: RSVPListViewProps) 
             </a>
           </Button>
           <h1 className="text-3xl font-bold text-foreground text-balance">RSVPs for {invitation.eventName}</h1>
-          <p className="text-muted-foreground mt-2">Track who's coming to your event</p>
+          <p className="text-muted-foreground mt-2">{`Track who's coming to your event`}</p>
         </div>
 
         {/* Summary Cards */}
@@ -144,10 +144,10 @@ export function RSVPListView({ invitation, rsvps, summary }: RSVPListViewProps) 
                     </div>
                   </div>
 
-                  {rsvp.response === "attending" && rsvp.guestCount > 1 && (
+                                    {rsvp.response === "attending" && rsvp.guestCount && rsvp.guestCount > 1 && (
                     <p className="text-sm text-muted-foreground mb-2">
                       <Users className="w-3 h-3 inline mr-1" />
-                      Bringing {rsvp.guestCount - 1} additional guest{rsvp.guestCount > 2 ? "s" : ""}
+                      Bringing {rsvp?.guestCount - 1} additional guest{rsvp.guestCount > 2 ? "s" : ""}
                       (Total: {rsvp.guestCount})
                     </p>
                   )}

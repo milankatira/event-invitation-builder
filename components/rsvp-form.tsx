@@ -63,7 +63,7 @@ export function RSVPForm({ invitationId, onClose, onRsvpSubmit }: RSVPFormProps)
         const { error } = await response.json()
         setError(error || "Failed to submit RSVP. Please try again.")
       }
-    } catch (error) {
+    } catch (_error) {
       setError("Failed to submit RSVP. Please try again.")
     }
   }
@@ -174,7 +174,7 @@ export function RSVPForm({ invitationId, onClose, onRsvpSubmit }: RSVPFormProps)
                       <FormControl>
                         <RadioGroupItem value="attending" />
                       </FormControl>
-                      <FormLabel className="font-normal text-green-600">Yes, I'll be there!</FormLabel>
+                      <FormLabel className="font-normal text-green-600">{`Yes, I'll be there!`}</FormLabel>
                     </FormItem>
                     <FormItem className="flex items-center space-x-3 space-y-0">
                       <FormControl>
@@ -186,7 +186,7 @@ export function RSVPForm({ invitationId, onClose, onRsvpSubmit }: RSVPFormProps)
                       <FormControl>
                         <RadioGroupItem value="not-attending" />
                       </FormControl>
-                      <FormLabel className="font-normal text-red-600">Sorry, can't make it</FormLabel>
+                      <FormLabel className="font-normal text-red-600">{`Sorry, can't make it`}</FormLabel>
                     </FormItem>
                   </RadioGroup>
                 </FormControl>

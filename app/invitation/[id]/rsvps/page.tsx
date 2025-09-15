@@ -2,6 +2,7 @@ import { PrismaClient } from "@prisma/client";
 import { RSVPListView } from "@/components/rsvp-list-view";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import Link from "next/link";
 
 const prisma = new PrismaClient();
 
@@ -43,7 +44,7 @@ export default async function RSVPsPage({ params }: { params: { id: string } }) 
         <Card className="p-8 text-center max-w-md">
           <h1 className="text-2xl font-bold text-foreground mb-4">Invitation Not Found</h1>
           <Button asChild>
-            <a href="/">Go Home</a>
+                        <Link href="/">Go Home</Link>
           </Button>
         </Card>
       </div>

@@ -1,8 +1,8 @@
 "use client"
 
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
+import { UseFormReturn } from "react-hook-form"
 import * as z from "zod"
+import { invitationSchema } from "@/lib/validations"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -26,12 +26,13 @@ import {
 } from "@/components/ui/select"
 import { Card } from "@/components/ui/card"
 import { Calendar, Clock, Mail, MapPin, Palette, User } from "lucide-react"
-import { invitationSchema } from "@/lib/validations"
 import { themeOptions } from "@/lib/themes";
 
+type InvitationData = z.infer<typeof invitationSchema>
+
 interface InvitationFormProps {
-  form: any
-  onSubmit: (data: any) => void
+  form: UseFormReturn<InvitationData>
+  onSubmit: (data: InvitationData) => void
 }
 
 export function InvitationForm({ form, onSubmit }: InvitationFormProps) {
